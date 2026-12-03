@@ -33,9 +33,13 @@ jobs:
 
       - name: Run clippy
         run: |
+          # Default features.
           SKIP_WASM_BUILD=1 cargo clippy --all-targets --locked --workspace --quiet
-          SKIP_WASM_BUILD=1 cargo clippy --all-targets --all-features --locked --workspace --quiet
-        timeout-minutes: 30
+          # The node and the runtime with benchmarks.
+          SKIP_WASM_BUILD=1 cargo clippy --all-targets --features runtime-benchmarks --locked --workspace --quiet
+          # `try-runtime` is a runtime-only feature.
+          SKIP_WASM_BUILD=1 cargo clippy --all-targets --features try-runtime --locked --package solochain-template-runtime --quiet
+        timeout-minutes: 60
 
       - name: Run the tests
         run: SKIP_WASM_BUILD=1 cargo test
